@@ -29,7 +29,8 @@
   {
    "id": 5,
    "title": "Free tools to make an ebook",
-   "status": "pending"
+   "status": "used",
+   "used_at": "2026-12-04T20:02:32Z"
   },
   {
    "id": 6,
