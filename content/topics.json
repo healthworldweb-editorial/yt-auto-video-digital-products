@@ -41,7 +41,8 @@
   {
    "id": 7,
    "title": "Where to sell digital products for free",
-   "status": "pending"
+   "status": "used",
+   "used_at": "2026-12-05T05:28:17Z"
   },
   {
    "id": 8,
@@ -157,6 +158,78 @@
    "id": 30,
    "title": "How to build a simple product page",
    "status": "pending"
+  },
+  {
+   "id": 31,
+   "title": "How to write a welcome email for buyers",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 32,
+   "title": "How to organize files before making a product",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 33,
+   "title": "How to check file formats for digital downloads",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 34,
+   "title": "How to name your digital product folder",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 35,
+   "title": "How to test download links before selling",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 36,
+   "title": "How to write clear step-by-step instructions inside a PDF",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 37,
+   "title": "How to choose fonts for a readable printable",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 38,
+   "title": "How to back up your digital product files safely",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 39,
+   "title": "How to reply to a customer support question",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 40,
+   "title": "How to write a simple thank-you note for buyers",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 41,
+   "title": "How to check mobile view on your product page",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 42,
+   "title": "How to set up a secure folder for your source files",
+   "status": "pending",
+   "links": false
   }
  ]
 }
