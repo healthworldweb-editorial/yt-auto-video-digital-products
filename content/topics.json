@@ -71,7 +71,8 @@
   {
    "id": 12,
    "title": "How refunds work for digital products",
-   "status": "pending"
+   "status": "used",
+   "used_at": "2026-12-06T17:15:05Z"
   },
   {
    "id": 13,
