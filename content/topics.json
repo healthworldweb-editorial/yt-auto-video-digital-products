@@ -83,7 +83,8 @@
   {
    "id": 14,
    "title": "How to test a product idea before building it",
-   "status": "pending"
+   "status": "used",
+   "used_at": "2026-12-07T11:31:01Z"
   },
   {
    "id": 15,
@@ -234,6 +235,78 @@
   {
    "id": 42,
    "title": "How to set up a secure folder for your source files",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 43,
+   "title": "How to export a PDF from Canva for selling",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 44,
+   "title": "How to write a refund policy for digital downloads",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 45,
+   "title": "How to rename digital files before sending them",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 46,
+   "title": "How to write a simple bio for your shop page",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 47,
+   "title": "How to save a Google Sheet as a template link",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 48,
+   "title": "How to test if a PDF prints correctly on paper",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 49,
+   "title": "How to write a polite out-of-office support reply",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 50,
+   "title": "How to store customer receipts in a safe place",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 51,
+   "title": "How to crop an image to a square for a cover",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 52,
+   "title": "How to track download limits on your files",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 53,
+   "title": "How to write a clear list of product features",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 54,
+   "title": "How to format bullet points for easy reading",
    "status": "pending",
    "links": false
   }
