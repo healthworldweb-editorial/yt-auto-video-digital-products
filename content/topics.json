@@ -125,7 +125,8 @@
   {
    "id": 21,
    "title": "How to make a checklist product in one hour",
-   "status": "pending"
+   "status": "used",
+   "used_at": "2026-12-09T17:54:36Z"
   },
   {
    "id": 22,
