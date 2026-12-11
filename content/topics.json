@@ -155,7 +155,8 @@
   {
    "id": 26,
    "title": "How to ask for customer feedback",
-   "status": "pending"
+   "status": "used",
+   "used_at": "2026-12-11T11:55:54Z"
   },
   {
    "id": 27,
@@ -318,6 +319,78 @@
   {
    "id": 54,
    "title": "How to format bullet points for easy reading",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 55,
+   "title": "How to write a simple license agreement for your files",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 56,
+   "title": "How to set up a digital receipt template",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 57,
+   "title": "How to test checkout buttons before launch",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 58,
+   "title": "How to choose colors for a printable planner",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 59,
+   "title": "How to write an honest product launch post",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 60,
+   "title": "How to organize customer emails in a spreadsheet",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 61,
+   "title": "How to archive old versions of your digital files",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 62,
+   "title": "How to check file sizes before uploading",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 63,
+   "title": "How to write a simple shop announcement",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 64,
+   "title": "How to format headings in a PDF guide",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 65,
+   "title": "How to test a Google Drive share link",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 66,
+   "title": "How to write a polite reply to a product question",
    "status": "pending",
    "links": false
   }
