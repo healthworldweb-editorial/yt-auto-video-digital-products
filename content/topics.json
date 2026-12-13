@@ -185,8 +185,9 @@
   {
    "id": 31,
    "title": "How to write a welcome email for buyers",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-13T06:36:28Z"
   },
   {
    "id": 32,
