@@ -192,8 +192,9 @@
   {
    "id": 32,
    "title": "How to organize files before making a product",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-13T11:43:10Z"
   },
   {
    "id": 33,
