@@ -213,8 +213,9 @@
   {
    "id": 35,
    "title": "How to test download links before selling",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-14T12:12:48Z"
   },
   {
    "id": 36,
