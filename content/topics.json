@@ -241,8 +241,9 @@
   {
    "id": 39,
    "title": "How to reply to a customer support question",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-15T17:52:45Z"
   },
   {
    "id": 40,
