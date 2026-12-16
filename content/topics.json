@@ -255,8 +255,9 @@
   {
    "id": 41,
    "title": "How to check mobile view on your product page",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-16T11:15:20Z"
   },
   {
    "id": 42,
