@@ -248,8 +248,9 @@
   {
    "id": 40,
    "title": "How to write a simple thank-you note for buyers",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-16T05:07:19Z"
   },
   {
    "id": 41,
