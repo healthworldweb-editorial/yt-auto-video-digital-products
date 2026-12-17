@@ -269,8 +269,9 @@
   {
    "id": 43,
    "title": "How to export a PDF from Canva for selling",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-17T05:10:48Z"
   },
   {
    "id": 44,
