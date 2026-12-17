@@ -283,8 +283,9 @@
   {
    "id": 45,
    "title": "How to rename digital files before sending them",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-17T17:06:48Z"
   },
   {
    "id": 46,
