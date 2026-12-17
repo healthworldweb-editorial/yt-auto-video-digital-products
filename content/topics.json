@@ -276,8 +276,9 @@
   {
    "id": 44,
    "title": "How to write a refund policy for digital downloads",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-17T11:05:01Z"
   },
   {
    "id": 45,
