@@ -297,8 +297,9 @@
   {
    "id": 47,
    "title": "How to save a Google Sheet as a template link",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-18T11:04:35Z"
   },
   {
    "id": 48,
