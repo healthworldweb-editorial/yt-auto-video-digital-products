@@ -304,8 +304,9 @@
   {
    "id": 48,
    "title": "How to test if a PDF prints correctly on paper",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-18T16:59:23Z"
   },
   {
    "id": 49,
