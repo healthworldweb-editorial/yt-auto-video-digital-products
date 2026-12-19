@@ -318,8 +318,9 @@
   {
    "id": 50,
    "title": "How to store customer receipts in a safe place",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-19T10:55:52Z"
   },
   {
    "id": 51,
@@ -486,6 +487,78 @@
   {
    "id": 78,
    "title": "How to clean up unused image files",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 79,
+   "title": "How to delete draft files safely",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 80,
+   "title": "How to write an order confirmation email",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 81,
+   "title": "How to check contrast on your text",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 82,
+   "title": "How to name your digital shop",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 83,
+   "title": "How to test your checkout flow",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 84,
+   "title": "How to export a PNG from Canva",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 85,
+   "title": "How to check link targets in a PDF",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 86,
+   "title": "How to format paragraphs for easy reading",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 87,
+   "title": "How to clear your browser cache before testing",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 88,
+   "title": "How to write a helpful support message",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 89,
+   "title": "How to sort your source code files",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 90,
+   "title": "How to check file permissions on a folder",
    "status": "pending",
    "links": false
   }
