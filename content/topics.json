@@ -325,8 +325,9 @@
   {
    "id": 51,
    "title": "How to crop an image to a square for a cover",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-19T16:58:52Z"
   },
   {
    "id": 52,
