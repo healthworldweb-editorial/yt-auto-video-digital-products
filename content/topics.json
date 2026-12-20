@@ -339,8 +339,9 @@
   {
    "id": 53,
    "title": "How to write a clear list of product features",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-20T10:56:13Z"
   },
   {
    "id": 54,
