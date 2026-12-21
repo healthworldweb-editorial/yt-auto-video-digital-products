@@ -360,8 +360,9 @@
   {
    "id": 56,
    "title": "How to set up a digital receipt template",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-21T11:14:14Z"
   },
   {
    "id": 57,
