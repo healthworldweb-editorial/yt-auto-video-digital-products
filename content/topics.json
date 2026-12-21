@@ -353,8 +353,9 @@
   {
    "id": 55,
    "title": "How to write a simple license agreement for your files",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-21T05:25:38Z"
   },
   {
    "id": 56,
