@@ -367,8 +367,9 @@
   {
    "id": 57,
    "title": "How to test checkout buttons before launch",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-21T17:11:04Z"
   },
   {
    "id": 58,
