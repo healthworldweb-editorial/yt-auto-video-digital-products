@@ -399,12 +399,6 @@
    "links": false
   },
   {
-   "id": 62,
-   "title": "How to check Etsy’s digital file size limit before listing",
-   "status": "pending",
-   "links": false
-  },
-  {
    "id": 63,
    "title": "How to write a simple shop announcement",
    "status": "pending",
@@ -569,6 +563,12 @@
   {
    "id": 90,
    "title": "How to check file permissions on a folder",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 62,
+   "title": "How to check Etsy’s digital file size limit before listing",
    "status": "pending",
    "links": false
   }
