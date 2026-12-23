@@ -409,8 +409,9 @@
   {
    "id": 64,
    "title": "How to format headings in a PDF guide",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-23T17:14:50Z"
   },
   {
    "id": 65,
