@@ -402,8 +402,9 @@
   {
    "id": 63,
    "title": "How to write a simple shop announcement",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-23T11:09:12Z"
   },
   {
    "id": 64,
@@ -570,6 +571,78 @@
   {
    "id": 62,
    "title": "How to check Etsy’s digital file size limit before listing",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 91,
+   "title": "How to check spelling in a PDF guide",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 92,
+   "title": "How to write a simple shop return policy",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 93,
+   "title": "How to test password protection on a file",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 94,
+   "title": "How to set up a digital download folder structure",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 95,
+   "title": "How to write a friendly product review request",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 96,
+   "title": "How to check audio levels for a video guide",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 97,
+   "title": "How to clear metadata from a digital file",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 98,
+   "title": "How to write a simple product care guide",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 99,
+   "title": "How to check link redirects in your store",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 100,
+   "title": "How to write a polite message for delayed help",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 101,
+   "title": "How to set up a simple digital asset ledger",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 102,
+   "title": "How to test form submission on a landing page",
    "status": "pending",
    "links": false
   }
