@@ -423,8 +423,9 @@
   {
    "id": 66,
    "title": "How to write a polite reply to a product question",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-24T11:16:16Z"
   },
   {
    "id": 67,
