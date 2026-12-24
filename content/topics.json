@@ -430,8 +430,9 @@
   {
    "id": 67,
    "title": "How to check link expiration settings",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-24T17:10:46Z"
   },
   {
    "id": 68,
