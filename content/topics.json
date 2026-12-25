@@ -437,8 +437,9 @@
   {
    "id": 68,
    "title": "How to write a simple cancellation notice",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-25T05:21:03Z"
   },
   {
    "id": 69,
