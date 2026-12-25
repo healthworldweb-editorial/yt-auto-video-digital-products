@@ -444,8 +444,9 @@
   {
    "id": 69,
    "title": "How to set up a digital shop profile",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-25T11:06:17Z"
   },
   {
    "id": 70,
