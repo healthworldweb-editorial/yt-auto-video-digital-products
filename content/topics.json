@@ -458,8 +458,9 @@
   {
    "id": 71,
    "title": "How to test a PDF page layout",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-26T05:09:27Z"
   },
   {
    "id": 72,
