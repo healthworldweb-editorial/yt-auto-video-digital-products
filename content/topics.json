@@ -472,8 +472,9 @@
   {
    "id": 73,
    "title": "How to write a product release note",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-26T16:58:39Z"
   },
   {
    "id": 74,
