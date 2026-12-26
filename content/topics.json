@@ -465,8 +465,9 @@
   {
    "id": 72,
    "title": "How to format a standard footer",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-26T10:57:13Z"
   },
   {
    "id": 73,
