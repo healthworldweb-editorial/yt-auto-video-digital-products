@@ -493,8 +493,9 @@
   {
    "id": 76,
    "title": "How to write a simple delivery email",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-27T16:58:50Z"
   },
   {
    "id": 77,
