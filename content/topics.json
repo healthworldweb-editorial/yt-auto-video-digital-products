@@ -486,8 +486,9 @@
   {
    "id": 75,
    "title": "How to sort customer inquiry messages",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-27T10:57:46Z"
   },
   {
    "id": 76,
@@ -654,6 +655,78 @@
   {
    "id": 102,
    "title": "How to test form submission on a landing page",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 103,
+   "title": "How to check spelling in your product description",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 104,
+   "title": "How to set up a basic income tracker spreadsheet",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 105,
+   "title": "How to organize your digital receipts by month",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 106,
+   "title": "How to test your landing page on a tablet",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 107,
+   "title": "How to check image file sizes before uploading",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 108,
+   "title": "How to write a simple message when a link fails",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 109,
+   "title": "How to draft a plain FAQ section for beginners",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 110,
+   "title": "How to check text readability on a computer screen",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 111,
+   "title": "How to set up a daily work schedule for creators",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 112,
+   "title": "How to test your form buttons with a test email",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 113,
+   "title": "How to review your product folder structure",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 114,
+   "title": "How to clear extra spacing in your document",
    "status": "pending",
    "links": false
   }
