@@ -479,8 +479,9 @@
   {
    "id": 74,
    "title": "How to check image resolution limits",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-27T05:13:45Z"
   },
   {
    "id": 75,
