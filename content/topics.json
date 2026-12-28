@@ -521,8 +521,9 @@
   {
    "id": 80,
    "title": "How to write an order confirmation email",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-28T17:42:36Z"
   },
   {
    "id": 81,
