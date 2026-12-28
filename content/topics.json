@@ -514,8 +514,9 @@
   {
    "id": 79,
    "title": "How to delete draft files safely",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-28T17:27:31Z"
   },
   {
    "id": 80,
