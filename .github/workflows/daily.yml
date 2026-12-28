@@ -13,7 +13,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Fonts + ffmpeg
-        run: for i in 1 2 3; do timeout 240 sh -c 'sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core' && break || sleep 10; done
+        run: |
+          set -euo pipefail
+          sudo apt-get update -o Acquire::Retries=3
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y ffmpeg fonts-noto-core
+          ffmpeg -version | head -1
+          ffprobe -version | head -1
       - name: Edge TTS
         run: pip install -q edge-tts
       - name: Refresh topic queue (dedupe vs all existing titles)
