@@ -500,8 +500,9 @@
   {
    "id": 77,
    "title": "How to review digital product links",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-28T05:33:15Z"
   },
   {
    "id": 78,
