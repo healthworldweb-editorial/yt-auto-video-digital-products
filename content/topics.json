@@ -507,8 +507,9 @@
   {
    "id": 78,
    "title": "How to clean up unused image files",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-28T11:14:44Z"
   },
   {
    "id": 79,
