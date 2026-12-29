@@ -535,8 +535,9 @@
   {
    "id": 82,
    "title": "How to name your digital shop",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-29T11:13:07Z"
   },
   {
    "id": 83,
