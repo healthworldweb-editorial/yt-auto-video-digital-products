@@ -549,8 +549,9 @@
   {
    "id": 84,
    "title": "How to export a PNG from Canva",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-30T05:22:24Z"
   },
   {
    "id": 85,
