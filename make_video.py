@@ -511,19 +511,21 @@ try:
 except Exception as _e: log("paid-promotion box failed", str(_e)[:120])
 log("UPLOADED https://youtu.be/" + vid, privacy)
 
-# 7. link comment: every video carries one (owner rule 2026-12-28). The text comes from
-# content/offers.json through comment_links.py, so the link is committed and reviewable;
-# pinning is a browser sweep (the API cannot pin).
+# 7. link comment: every video carries one (owner rules 2026-12-20 and 2026-12-31).
+# A links=false topic gets the matching article of ours on one of the three
+# approved sites (comment_links.py matches it from their sitemaps); when no
+# article of ours matches, nothing is invented - the reason is logged and the
+# comment stays queued in content/comment_retry.json for a later retry.
 try:
     import comment_links
-    _ct = comment_links.build(topic.get("id"))
+    _ct = comment_links.build(topic.get("id"), vid)
     if _ct:
         post("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet",
              {"snippet": {"videoId": vid, "topLevelComment": {"snippet": {"textOriginal": _ct}}}},
              {"Authorization": "Bearer " + tok})
         log("comment posted")
     else:
-        log("COMMENT MISSING: content/offers.json has no link for this channel")
+        log("COMMENT RETRY: no matching article of ours for this topic; kept in content/comment_retry.json")
 except SystemExit as e:
     log("comment failed (non-fatal):", str(e)[:200])
 except Exception as e:
