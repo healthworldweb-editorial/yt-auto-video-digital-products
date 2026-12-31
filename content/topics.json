@@ -577,8 +577,9 @@
   {
    "id": 88,
    "title": "How to write a helpful support message",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-31T16:45:38Z"
   },
   {
    "id": 89,
