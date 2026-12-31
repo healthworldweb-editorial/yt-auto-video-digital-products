@@ -40,10 +40,15 @@ RELATED_TAIL = ("Educational link: our own guide, written from public label, pri
 # The three approved sites (owner rule: an article of ours on any of the three).
 APPROVED_ARTICLE_HOSTS = ("healthworldweb.com", "www.healthworldweb.com",
                           "healthysupplements.us", "www.healthysupplements.us",
-                          "miaxxx.us", "www.miaxxx.us")
+                          "miaxxx.us", "www.miaxxx.us",
+                          # Owner approved the github.io guides as an article source for
+                          # this channel on 2026-12-31 ("اوك", 15:33 Riyadh), until the
+                          # three sites carry digital-product content.
+                          "healthworldweb-editorial.github.io")
 SITEMAPS = ("https://www.healthworldweb.com/post-sitemap.xml",
             "https://www.healthysupplements.us/post-sitemap.xml",
-            "https://miaxxx.us/post-sitemap.xml")
+            "https://miaxxx.us/post-sitemap.xml",
+            "https://healthworldweb-editorial.github.io/sitemap.xml")
 
 # Never an article: site furniture that also lives in a post sitemap.
 NOT_ARTICLES = ("privacy-policy", "affiliate-disclosure", "disclosure", "contact",
@@ -193,13 +198,15 @@ def match_article(topic_title, articles):
 def build_comment(topic_title, topic_id=None, links=False):
     """Return {"ok", "text", "reason", "article"}; text is None when a retry is due."""
     entries = [e for e in _entries(topic_id) if e.get("link")]
+    from_topic = topic_id is not None and str(topic_id) in ((json.loads(OFFERS.read_text()).get("by_topic") or {}) if OFFERS.is_file() else {})
     aff = [e for e in entries if e.get("kind") == "affiliate"]
     art = []
     for e in entries:
         if e.get("kind") == "affiliate":
             continue
         if _approved_article(e["link"]):
-            art.append({"title": e.get("name") or _slug_title(e["link"]), "url": e["link"]})
+            art.append({"title": e.get("name") or _slug_title(e["link"]), "url": e["link"],
+                        "topic_specific": from_topic})
         else:
             _log("comment_links: dropping article link %s (host is not one of our sites)" % e["link"])
 
@@ -216,8 +223,12 @@ def build_comment(topic_title, topic_id=None, links=False):
         lines.append(AFFILIATE_TAIL)
         return {"ok": True, "text": "\n".join(lines), "reason": "", "article": art[0] if art else None}
 
-    # links=false: the matching article of ours is the comment. No article, no comment.
-    hit = art[0] if art else match_article(topic_title, load_catalog())
+    # links=false: the matching article of ours is the comment. A topic-specific
+    # entry from offers.json wins; the channel-wide default does not, because a
+    # generic guide on every video is not "the article matching the topic" and
+    # would paper over a missing match. No match, no comment: retry instead.
+    topic_art = [a for a in art if a.get("topic_specific")]
+    hit = topic_art[0] if topic_art else match_article(topic_title, load_catalog())
     if not hit:
         reason = ("no article of ours on the three approved sites matches this topic "
                   "(topic: %r); no link invented, slot kept in retry" % (topic_title or ""))
