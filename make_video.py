@@ -64,6 +64,24 @@ if SCHEDULE_AHEAD and os.environ.get("PRIVACY", "private") == "public":
 
 def log(*a): print(*a, flush=True)
 
+# Pre-flight (owner rule 2026-12-31): a video only goes out with its comment.
+# Pick the first pending topic that has a matching article of ours; if none does,
+# publish nothing at all rather than a video with no comment.
+try:
+ import comment_links as _cl
+ import content_preflight as _pf
+ _pick = _pf.pick_topic(pending, _cl.build_comment, log)
+ if _pick is None:
+  print("pre-flight: %d pending topics, none has a matching article of ours - nothing uploaded" % len(pending), flush=True)
+  sys.exit(0)
+ topic = _pick
+ product = {"name": topic["title"]}
+except SystemExit:
+ raise
+except Exception as _e:
+ print("pre-flight failed (%s) - refusing to publish without a checked comment source" % str(_e)[:200], flush=True)
+ sys.exit(0)
+
 # Reserve this run's rotation slot in git history BEFORE spending API calls.
 # The pointer is the used.log line count; it lives in git history and cannot reset.
 with open(USED, "a", encoding="utf-8") as f:
