@@ -570,8 +570,9 @@
   {
    "id": 87,
    "title": "How to clear your browser cache before testing",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2026-12-31T10:41:00Z"
   },
   {
    "id": 88,
@@ -738,6 +739,78 @@
   {
    "id": 114,
    "title": "How to clear extra spacing in your document",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 115,
+   "title": "How to rename image files in batch",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 116,
+   "title": "How to check file properties on Windows",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 117,
+   "title": "How to organize source files by date",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 118,
+   "title": "How to check storage space on a drive",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 119,
+   "title": "How to create a plain text readme file",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 120,
+   "title": "How to test internet speed before uploading",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 121,
+   "title": "How to check printer settings for scale",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 122,
+   "title": "How to format a date in a spreadsheet",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 123,
+   "title": "How to add a border to a text box",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 124,
+   "title": "How to check the word count of a PDF",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 125,
+   "title": "How to align text to the center in docs",
+   "status": "pending",
+   "links": false
+  },
+  {
+   "id": 126,
+   "title": "How to clear recent files from a menu",
    "status": "pending",
    "links": false
   }
