@@ -591,8 +591,9 @@
   {
    "id": 90,
    "title": "How to check file permissions on a folder",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2027-01-01T16:44:11Z"
   },
   {
    "id": 62,
