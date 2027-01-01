@@ -598,8 +598,9 @@
   {
    "id": 62,
    "title": "How to check Etsy’s digital file size limit before listing",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2027-01-01T16:51:10Z"
   },
   {
    "id": 91,
