@@ -605,8 +605,9 @@
   {
    "id": 91,
    "title": "How to check spelling in a PDF guide",
-   "status": "pending",
-   "links": false
+   "status": "used",
+   "links": false,
+   "used_at": "2027-01-01T17:36:20Z"
   },
   {
    "id": 92,
