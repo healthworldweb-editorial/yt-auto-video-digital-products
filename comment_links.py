@@ -400,6 +400,19 @@ def backfill():
             _log("skip %s (already carries the link)" % vid); continue
         try:
             _post_comment(tok, vid, text)
+                      # public-visibility gate: a held or filtered comment is not a posted comment
+            import time as _t
+            _seen = None
+            for _ in range(4):
+                _t.sleep(15)
+                _seen = _existing(tok, vid)
+                if _seen and text in _seen:
+                    break
+            if _seen is None:
+                _log("::warning::cannot verify public visibility on %s (list call failed)" % vid)
+            elif text not in _seen:
+                _log("::error::comment on %s is not publicly visible after 60s - held or filtered by YouTube" % vid)
+                sys.exit(1)
             _log("posted %s" % vid)
         except Exception as e:
             _log("FAILED %s %s" % (vid, str(e)[:200])); rc = 1
