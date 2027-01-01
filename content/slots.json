@@ -1,5 +1,12 @@
 {
  "channel": "digital-products",
  "schema": 1,
- "slots": {}
+ "slots": {
+  "2027-01-01-16": {
+   "claimed_at": "2027-01-01T17:29:30Z",
+   "event": "workflow_dispatch",
+   "run": "53173426853",
+   "video": null
+  }
+ }
 }
