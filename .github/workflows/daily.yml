@@ -1,8 +1,8 @@
 name: daily-howto-digital-products
 on:
   schedule:
-    # 04:30,10:30,16:30 UTC, one how-to video per slot (phase 1: first slot only)
-    - cron: "30 4,10,16 * * *"
+    # 04:17,10:17,16:17 UTC, one how-to video per slot (phase 1: first slot only)
+    - cron: "17 4,10,16 * * *"
   workflow_dispatch:
 permissions:
   contents: write
