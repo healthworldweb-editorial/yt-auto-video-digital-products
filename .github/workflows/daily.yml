@@ -6,8 +6,40 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: daily-howto-digital-products
+  cancel-in-progress: false
 jobs:
+  claim_slot:
+    runs-on: ubuntu-latest
+    outputs:
+      claimed: ${{ steps.claim.outputs.claimed }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: claim
+        name: Claim this UTC slot
+        run: |
+          set -uo pipefail
+          git config user.name "yt-auto-video"
+          git config user.email "bot@users.noreply.github.com"
+          if python3 claim_slot.py claim > /tmp/claim.log 2>&1; then
+            SLOT=$(tail -1 /tmp/claim.log)
+            echo "claimed slot $SLOT"
+            git add content/slots.json
+            git commit -m "slot: claim $SLOT" || true
+            if git push; then
+              echo "claimed=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "::error::claim push rejected; another run owns this slot"
+              echo "claimed=false" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            cat /tmp/claim.log
+            echo "claimed=false" >> "$GITHUB_OUTPUT"
+          fi
   build:
+    needs: claim_slot
+    if: needs.claim_slot.outputs.claimed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
