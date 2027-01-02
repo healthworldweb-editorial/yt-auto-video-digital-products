@@ -1,8 +1,8 @@
 name: daily-howto-digital-products
 on:
-  schedule:
-    # 04:17,10:17,16:17 UTC, one how-to video per slot (phase 1: first slot only)
-    - cron: "17 4,10,16 * * *"
+  # CircleCI owns the schedule: three triggers (04:17, 10:17, 16:17 UTC) dispatch this
+  # workflow with the intended slot named. The GitHub cron that used to live here was
+  # removed because a cron event carries no slot input and would fall back to the clock.
   workflow_dispatch:
     inputs:
       slot:
