@@ -350,16 +350,14 @@ def covered():
 def fdur(f):
     return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f]).decode())
 def clip_static_window(f):
-    """Full-span pre-render screen with the post gate's metric: return the first 6s window below MIN_CLIP_MOTION, else None. A clip that passes here cannot create a static window in the render."""
+    """Sliding pre-render screen with the post gate's metric: 3s windows stepping 1s across the whole clip; return the first window below MIN_CLIP_MOTION, else None. The old 6s/6s screen only sampled the windows the renderer happened to land on, so a static stretch inside a clip could pass the screen and then be cut into the render at a flagged timestamp."""
     d = fdur(f)
-    t0 = 0
-    while t0 + 6 <= d:
-        mw = motion(f, 6, t0)
-        if mw < MIN_CLIP_MOTION: return (t0, mw)
-        t0 += 6
-    if d > 7 and (d % 6) > 1:
-        mw = motion(f, 6, d - 6)
-        if mw < MIN_CLIP_MOTION: return (d - 6, mw)
+    if d < 3: return None
+    t0 = 0.0
+    while t0 + 3 <= d:
+        mw = motion(f, 3, t0)
+        if mw < MIN_CLIP_MOTION: return (int(t0), mw)
+        t0 += 1
     return None
 qorder = {}
 rejected = []
@@ -410,21 +408,32 @@ clips += _cq
 def fdur(f):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                                           "-of", "csv=p,0" if False else "csv=p=0", f]).decode())
-seq = []
-total = 0.0; i = 0
-while total < dur + 0.5:
-    f = clips[i % len(clips)]; d = min(fdur(f), max(6.0, dur / len(clips) + 0.8))
-    seq.append((f, d)); total += d; i += 1
-    if i > 40: raise SystemExit("clip loop runaway")
-trim_last = total - (dur + 0.3)
-if trim_last > 0: seq[-1] = (seq[-1][0], max(seq[-1][1] - trim_last, 2.0))
+def build_seq(pool):
+    """Cut list: cycle the pool until it covers the voice duration, then trim the last entry."""
+    s = []
+    total = 0.0; i = 0
+    while total < dur + 0.5:
+        f = pool[i % len(pool)]; d = min(fdur(f), max(6.0, dur / len(pool) + 0.8))
+        s.append((f, d)); total += d; i += 1
+        if i > 40: raise SystemExit("clip loop runaway")
+    trim_last = total - (dur + 0.3)
+    if trim_last > 0: s[-1] = (s[-1][0], max(s[-1][1] - trim_last, 2.0))
+    return s
 
-inputs = []
-for f, _ in seq: inputs += ["-i", f]
-fc = "".join(
-    f"[{k}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,setsar=1,"
-    f"trim=duration={d:.2f},setpts=PTS-STARTPTS[v{k}];" for k, (_, d) in enumerate(seq))
-fc += "".join(f"[v{k}]" for k in range(len(seq))) + f"concat=n={len(seq)}:v=1:a=0[base]"
+def render_seq(s, out_mp4):
+    """Render one cut list to out_mp4 over the existing voice track and subtitle file."""
+    inputs = []
+    for f, _ in s: inputs += ["-i", f]
+    fc = "".join(
+        f"[{k}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,setsar=1,"
+        f"trim=duration={d:.2f},setpts=PTS-STARTPTS[v{k}];" for k, (_, d) in enumerate(s))
+    fc += "".join(f"[v{k}]" for k in range(len(s))) + f"concat=n={len(s)}:v=1:a=0[base]"
+    fc += f";[base]ass={OUT}/subs.ass[vout]"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + inputs + ["-i", wav,
+        "-filter_complex", fc, "-map", "[vout]", "-map", f"{len(s)}:a",
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "23", "-maxrate", "1300k", "-bufsize", "2600k",
+        "-c:a", "aac", "-b:a", "160k", "-t", f"{dur:.2f}", out_mp4], check=True)
+    return out_mp4
 
 # subtitles (sentences, proportional timing)
 def t(s): return f"{int(s//3600)}:{int(s%3600//60):02d}:{s%60:05.2f}"
@@ -474,19 +483,46 @@ def post_gate(mp4, dur):
     if "silence_start" in sl: errs.append("silence over 2.5s inside audio")
     return errs
 
+def flagged_clip(s, errs):
+    """The clip in the cut list that covers the timestamp the post gate flagged."""
+    t = None
+    for e in errs:
+        m = re.search(r"static window at (\d+)s", e)
+        if m: t = int(m.group(1)); break
+        if "opening static" in e: t = 0; break
+    if t is None: return None
+    acc = 0.0
+    for f, d in s:
+        if acc <= t < acc + d + 1e-6: return f
+        acc += d
+    return s[-1][0]
+
 mp4 = f"{OUT}/video.mp4"
-fc += f";[base]ass={OUT}/subs.ass[vout]"
-subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + inputs + ["-i", wav,
-    "-filter_complex", fc, "-map", "[vout]", "-map", f"{len(seq)}:a",
-    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "23", "-maxrate", "1300k", "-bufsize", "2600k",
-    "-c:a", "aac", "-b:a", "160k", "-t", f"{dur:.2f}", mp4], check=True)
+seq = build_seq(clips)
+render_seq(seq, mp4)
 size = os.path.getsize(mp4)
 log("rendered", mp4, size, "bytes")
 if size < 300_000: raise SystemExit("GATE FAIL: render too small")
 _pg = post_gate(mp4, dur)
 log("post gate:", _pg or "pass")
 if len(set(f for f, _ in seq)) < len(seq): log("note: some clips repeat (soft)")
-if _pg: raise SystemExit("GATE FAIL: " + "; ".join(_pg))
+if _pg:
+    # Exactly one bounded retry: drop the clip the gate flagged, re-render once, re-gate. A second
+    # failure exits 1 so the slot burns exactly as it did before this change.
+    bad = flagged_clip(seq, _pg)
+    pool2 = [c for c in clips if c != bad]
+    if not bad or len(set(pool2)) < 2:
+        raise SystemExit("GATE FAIL: " + "; ".join(_pg))
+    log("RETRY once: dropping flagged clip", bad, "pool", len(set(clips)), "->", len(set(pool2)))
+    seq = build_seq(pool2)
+    render_seq(seq, mp4)
+    size = os.path.getsize(mp4)
+    log("rendered (retry)", mp4, size, "bytes")
+    if size < 300_000: raise SystemExit("GATE FAIL: render too small (retry)")
+    _pg = post_gate(mp4, dur)
+    log("post gate (retry):", _pg or "pass")
+    if len(set(f for f, _ in seq)) < len(seq): log("note: some clips repeat (soft)")
+    if _pg: raise SystemExit("GATE FAIL: " + "; ".join(_pg))
 
 # 5. metadata file
 desc = str(meta["description"]).rstrip()
