@@ -19,6 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       claimed: ${{ steps.claim.outputs.claimed }}
+      slot: ${{ steps.claim.outputs.slot }}
     steps:
       - uses: actions/checkout@v4
       - id: claim
@@ -32,6 +33,7 @@ jobs:
           if python3 claim_slot.py claim > /tmp/claim.log 2>&1; then
             SLOT=$(tail -1 /tmp/claim.log)
             echo "claimed slot $SLOT"
+            echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
             git add content/slots.json
             git commit -m "slot: claim $SLOT" || true
             if git push; then
@@ -88,6 +90,29 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add content/state.json content/scheduled.json content/used.log content/topics.json content/comment_retry.json || git add content/state.json
           git commit -m "state: $(date -u +%F_%H%M)" || echo "no state change"
+          git push || echo "push failed (non-fatal)"
+      - name: Record the published video in the slot ledger
+        if: ${{ !cancelled() && steps.produce.outcome == 'success' }}
+        run: |
+          set -uo pipefail
+          VID=$(python3 -c "import json;print(json.load(open('content/state.json'))['last']['video'].rsplit('/',1)[-1])")
+          SLOT="${{ needs.claim_slot.outputs.slot }}"
+          python3 - "$SLOT" "$VID" <<'PYLEDGER'
+          import json, sys
+          slot, vid = sys.argv[1], sys.argv[2]
+          path = 'content/slots.json'
+          data = json.load(open(path))
+          if slot and slot in data.get('slots', {}):
+              data['slots'][slot]['video'] = vid
+              open(path, 'w').write(json.dumps(data, indent=1, sort_keys=True) + "\n")
+              print("slot %s -> video %s" % (slot, vid))
+          else:
+              print("::warning::no slot row to update for %r" % slot)
+          PYLEDGER
+          git config user.name "yt-auto-video"
+          git config user.email "bot@users.noreply.github.com"
+          git add content/slots.json
+          git commit -m "slot: record video for $SLOT" || echo "no ledger change"
           git push || echo "push failed (non-fatal)"
       - name: Persist MP4, spec and thumbnail (fails loudly)
         if: ${{ !cancelled() && steps.produce.outcome == 'success' }}
