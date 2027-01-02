@@ -10,6 +10,7 @@ import datetime as dt
 import json
 import os
 import pathlib
+import re
 import sys
 
 SLOT_HOURS = (4, 10, 16)
@@ -24,12 +25,28 @@ def current_slot(now):
     return "%s-%02d" % (now.strftime("%Y-%m-%d"), max(hours))
 
 
+def intended_slot(raw):
+    """The slot the dispatcher meant to fill, passed as a workflow input.
+
+    The clock is only right while an event arrives close to its own schedule mark.
+    A delayed event would otherwise claim the next slot and leave its own empty,
+    so the dispatcher names the slot and this trusts it after checking the shape.
+    """
+    raw = (raw or "").strip()
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})-(\d{2})$", raw)
+    if not m or int(m.group(4)) not in SLOT_HOURS:
+        return None
+    return raw
+
+
 def main():
     now = dt.datetime.now(dt.timezone.utc)
-    slot = current_slot(now)
+    named = intended_slot(os.environ.get("INTENDED_SLOT", ""))
+    slot = named or current_slot(now)
     if slot is None:
         print("before the first slot of the day; nothing to claim")
         return 1
+    print("slot %s (%s)" % (slot, "named by the dispatcher" if named else "from the clock"))
     data = {}
     if LEDGER.exists():
         try:
@@ -59,3 +76,4 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
